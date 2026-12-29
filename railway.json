@@ -5,6 +5,8 @@
     "buildEnvironment": "V3"
   },
   "deploy": {
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 300,
     "runtime": "V2",
     "numReplicas": 1,
     "sleepApplication": false,
