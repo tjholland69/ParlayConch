@@ -213,6 +213,8 @@ Optional variables:
 
 | `RESEND_API_KEY` | Sends invitation and password emails (required in production) |
 | `RESEND_FROM_EMAIL` | Overrides the sender address (default `invites@parlayconch.com`) |
+| `FEEDBACK_GITHUB_REPO` | **Private** repo (`owner/name`) that member feedback is filed in as issues. The Send Feedback button is hidden unless this and the token are set |
+| `FEEDBACK_GITHUB_TOKEN` | Fine-grained GitHub token for that repo only, with Issues read and write |
 
 In production, `SESSION_SECRET` must be set or the server refuses to start.
 

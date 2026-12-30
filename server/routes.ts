@@ -67,6 +67,7 @@ import { openParlayReminderText } from "@shared/parlayReminder";
 import { userPasswords, passwordResetTokens } from "@shared/models/auth";
 import { registerMcpRoutes } from "./mcp";
 import { registerAccountRoutes } from "./accountRoutes";
+import { registerFeedbackRoutes } from "./feedbackRoutes";
 import { leaguePickTrends, suggestPicks } from "./services/pickSuggestions";
 import { parseActualOdds } from "@shared/parlayOdds";
 import { createApiToken, listApiTokens, revokeApiToken } from "./services/apiTokens";
@@ -168,6 +169,7 @@ export async function registerRoutes(
   // middleware and never sees an act-for identity.
   registerMcpRoutes(app);
   registerAccountRoutes(app);
+  registerFeedbackRoutes(app);
 
   // === Act-As middleware for super users ===
   // Overrides req.user.claims.sub for all routes except /api/superuser/* and /api/auth/user.

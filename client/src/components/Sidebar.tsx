@@ -14,9 +14,11 @@ import {
   TrendingUp,
   ChevronDown,
   Newspaper,
-  ShieldCheck
+  ShieldCheck,
+  MessageSquarePlus
 } from "lucide-react";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Button } from "@/components/ui/button";
@@ -25,6 +27,7 @@ import { cn } from "@/lib/utils";
 import { getDisplayName } from "@/lib/displayName";
 import { NotificationBell } from "@/components/NotificationBell";
 import { ActForBar } from "@/components/ActForBar";
+import { FeedbackDialog } from "@/components/FeedbackDialog";
 
 type NavLeaf = { label: string; href: string; icon: typeof LayoutDashboard };
 type NavGroup = { label: string; icon: typeof LayoutDashboard; children: { label: string; href: string }[] };
@@ -56,6 +59,8 @@ export function Sidebar() {
   const { user, logout } = useAuth();
   const setUserDemo = useSetUserDemo();
   const [open, setOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const { data: feedback } = useQuery<{ enabled: boolean }>({ queryKey: ["/api/feedback"], enabled: !!user, staleTime: Infinity });
   // Explicit per-group disclosure state. Unset groups fall back to
   // "expanded if one of my children is the active route".
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
@@ -192,6 +197,17 @@ export function Sidebar() {
               {user?.isDemo ? "Remove Demo Flag" : "Mark as Demo Account"}
             </Button>
           )}
+          {feedback?.enabled && (
+            <Button
+              variant="ghost"
+              className="w-full justify-start text-muted-foreground"
+              onClick={() => { setOpen(false); setFeedbackOpen(true); }}
+              data-testid="button-feedback"
+            >
+              <MessageSquarePlus className="w-4 h-4 mr-2" />
+              Send Feedback
+            </Button>
+          )}
           <Button 
             variant="ghost" 
             className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
@@ -234,6 +250,8 @@ export function Sidebar() {
       <aside className="hidden md:flex w-72 flex-col fixed inset-y-0 left-0 border-r border-white/5 bg-background/95 backdrop-blur-xl z-50">
         <NavContent />
       </aside>
+
+      <FeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
     </>
   );
 }
