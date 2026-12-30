@@ -523,12 +523,7 @@ The build process:
 2. Bundles the Express server into `dist/index.cjs`
 3. Serves the client and API from the same Node process
 
-`railway.json` configures Railway to:
-
-- Run `npm run build`
-- Apply migrations before deployment
-- Start the production server
-- Check `/api/health`
+Railway runs `npm run build`, then `npm start`, which applies migrations before starting the server. Its service settings hold the health check (`/api/health`, 300-second limit) and restart rules.
 
 ## Mobile application
 
